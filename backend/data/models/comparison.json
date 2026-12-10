@@ -1,0 +1,399 @@
+{
+  "models": [
+    "xgboost",
+    "gnn"
+  ],
+  "names": {
+    "xgboost": "XGBoost",
+    "gnn": "Graph neural network"
+  },
+  "data": {
+    "pairs": 65927,
+    "drugs": 1166,
+    "seed": 42
+  },
+  "setting": {
+    "min_confidence": 0.6,
+    "major_guard_target": 0.93,
+    "unknown": "counted as wrong for accuracy and F1; counted as safe for Major safe recall"
+  },
+  "scenarios": {
+    "drug": {
+      "title": "A new drug",
+      "split": {
+        "train_pairs": 32492,
+        "val_pairs": 8873,
+        "test_pairs": 24562,
+        "test_drugs": 232,
+        "rule": "every test pair contains a drug no model trained on",
+        "clusters": "held-out drug"
+      },
+      "results": {
+        "xgboost": {
+          "name": "XGBoost",
+          "n": 24562,
+          "accuracy": 0.3564,
+          "macro_f1": 0.4969,
+          "per_class": {
+            "Major": {
+              "precision": 0.7201,
+              "recall": 0.3755,
+              "f1": 0.4936,
+              "support": 5297
+            },
+            "Moderate": {
+              "precision": 0.9243,
+              "recall": 0.3508,
+              "f1": 0.5086,
+              "support": 17953
+            },
+            "Minor": {
+              "precision": 0.7783,
+              "recall": 0.3559,
+              "f1": 0.4885,
+              "support": 1312
+            }
+          },
+          "major_recall": 0.3755,
+          "major_safe_recall": 0.9354,
+          "coverage": 0.4143,
+          "accuracy_confident": 0.8603,
+          "raw_accuracy": 0.7931,
+          "raw_macro_f1": 0.6532,
+          "confusion": [
+            [
+              1989,
+              326,
+              16,
+              2966
+            ],
+            [
+              749,
+              6298,
+              117,
+              10789
+            ],
+            [
+              24,
+              190,
+              467,
+              631
+            ]
+          ],
+          "train_seconds": 35.1,
+          "predict_ms_per_1000": 14.3,
+          "major_guard": 0.03670823201537132
+        },
+        "gnn": {
+          "name": "Graph neural network",
+          "n": 24562,
+          "accuracy": 0.2484,
+          "macro_f1": 0.3813,
+          "per_class": {
+            "Major": {
+              "precision": 0.5582,
+              "recall": 0.4659,
+              "f1": 0.5079,
+              "support": 5297
+            },
+            "Moderate": {
+              "precision": 0.9207,
+              "recall": 0.1862,
+              "f1": 0.3098,
+              "support": 17953
+            },
+            "Minor": {
+              "precision": 0.6165,
+              "recall": 0.2218,
+              "f1": 0.3262,
+              "support": 1312
+            }
+          },
+          "major_recall": 0.4659,
+          "major_safe_recall": 0.9605,
+          "coverage": 0.347,
+          "accuracy_confident": 0.7159,
+          "raw_accuracy": 0.6869,
+          "raw_macro_f1": 0.5379,
+          "confusion": [
+            [
+              2468,
+              206,
+              3,
+              2620
+            ],
+            [
+              1869,
+              3343,
+              178,
+              12563
+            ],
+            [
+              84,
+              82,
+              291,
+              855
+            ]
+          ],
+          "train_seconds": 473.1,
+          "predict_ms_per_1000": 12.2,
+          "major_guard": 4.583491772791604e-06
+        }
+      },
+      "comparisons": [
+        {
+          "a": "xgboost",
+          "b": "gnn",
+          "what": "Graph neural network minus XGBoost",
+          "raw_accuracy": {
+            "delta": [
+              -0.1062,
+              -0.1263,
+              -0.087
+            ],
+            "n_clusters": 232
+          },
+          "raw_macro_f1": {
+            "delta": [
+              -0.1154,
+              -0.1456,
+              -0.0864
+            ],
+            "n_clusters": 232
+          },
+          "accuracy": {
+            "delta": [
+              -0.108,
+              -0.1378,
+              -0.0807
+            ],
+            "n_clusters": 232
+          },
+          "major_safe_recall": {
+            "delta": [
+              0.0251,
+              0.0021,
+              0.0487
+            ],
+            "n_clusters": 232
+          }
+        }
+      ],
+      "agreement": {
+        "xgboost|gnn": 0.6688
+      },
+      "baselines": {
+        "majority_class": {
+          "name": "Always the most common class",
+          "accuracy": 0.7309,
+          "macro_f1": 0.2815
+        },
+        "logistic_regression": {
+          "name": "Logistic regression",
+          "accuracy": 0.5868,
+          "macro_f1": 0.4483
+        }
+      }
+    },
+    "pair": {
+      "title": "Known drugs, new pair",
+      "split": {
+        "train_pairs": 46150,
+        "val_pairs": 6592,
+        "test_pairs": 13185,
+        "test_drugs": null,
+        "rule": "both drugs have other pairs in training; the pair itself is held out",
+        "clusters": "first drug of each pair (by name)"
+      },
+      "results": {
+        "xgboost": {
+          "name": "XGBoost",
+          "n": 13185,
+          "accuracy": 0.7951,
+          "macro_f1": 0.8133,
+          "per_class": {
+            "Major": {
+              "precision": 0.8252,
+              "recall": 0.7872,
+              "f1": 0.8058,
+              "support": 2777
+            },
+            "Moderate": {
+              "precision": 0.9706,
+              "recall": 0.8018,
+              "f1": 0.8782,
+              "support": 9673
+            },
+            "Minor": {
+              "precision": 0.7773,
+              "recall": 0.7361,
+              "f1": 0.7561,
+              "support": 735
+            }
+          },
+          "major_recall": 0.7872,
+          "major_safe_recall": 0.9388,
+          "coverage": 0.8598,
+          "accuracy_confident": 0.9248,
+          "raw_accuracy": 0.8802,
+          "raw_macro_f1": 0.8151,
+          "confusion": [
+            [
+              2186,
+              159,
+              11,
+              421
+            ],
+            [
+              452,
+              7756,
+              144,
+              1321
+            ],
+            [
+              11,
+              76,
+              541,
+              107
+            ]
+          ],
+          "train_seconds": 53.3,
+          "predict_ms_per_1000": 22.1,
+          "major_guard": 0.34088388085365295
+        },
+        "gnn": {
+          "name": "Graph neural network",
+          "n": 13185,
+          "accuracy": 0.8946,
+          "macro_f1": 0.8683,
+          "per_class": {
+            "Major": {
+              "precision": 0.8496,
+              "recall": 0.9456,
+              "f1": 0.895,
+              "support": 2777
+            },
+            "Moderate": {
+              "precision": 0.9861,
+              "recall": 0.8789,
+              "f1": 0.9294,
+              "support": 9673
+            },
+            "Minor": {
+              "precision": 0.6848,
+              "recall": 0.9075,
+              "f1": 0.7806,
+              "support": 735
+            }
+          },
+          "major_recall": 0.9456,
+          "major_safe_recall": 0.9665,
+          "coverage": 0.9622,
+          "accuracy_confident": 0.9297,
+          "raw_accuracy": 0.9145,
+          "raw_macro_f1": 0.8607,
+          "confusion": [
+            [
+              2626,
+              72,
+              21,
+              58
+            ],
+            [
+              461,
+              8502,
+              286,
+              424
+            ],
+            [
+              4,
+              48,
+              667,
+              16
+            ]
+          ],
+          "train_seconds": 698.1,
+          "predict_ms_per_1000": 29.3,
+          "major_guard": null
+        }
+      },
+      "comparisons": [
+        {
+          "a": "xgboost",
+          "b": "gnn",
+          "what": "Graph neural network minus XGBoost",
+          "raw_accuracy": {
+            "delta": [
+              0.0343,
+              0.0261,
+              0.0421
+            ],
+            "n_clusters": 1018
+          },
+          "raw_macro_f1": {
+            "delta": [
+              0.0456,
+              0.0346,
+              0.0571
+            ],
+            "n_clusters": 1018
+          },
+          "accuracy": {
+            "delta": [
+              0.0995,
+              0.0889,
+              0.1098
+            ],
+            "n_clusters": 1018
+          },
+          "major_safe_recall": {
+            "delta": [
+              0.0277,
+              0.0183,
+              0.0385
+            ],
+            "n_clusters": 1018
+          }
+        }
+      ],
+      "agreement": {
+        "xgboost|gnn": 0.7909
+      },
+      "baselines": {
+        "majority_class": {
+          "name": "Always the most common class",
+          "accuracy": 0.7336,
+          "macro_f1": 0.2821
+        },
+        "logistic_regression": {
+          "name": "Logistic regression",
+          "accuracy": 0.7432,
+          "macro_f1": 0.647
+        }
+      }
+    }
+  },
+  "definitions": {
+    "raw_accuracy": "share of test pairs where the plain most-likely class equals DDInter's",
+    "raw_macro_f1": "mean F1 over Major, Moderate, Minor, plain most-likely class",
+    "accuracy_confident": "with the safety layer: accuracy on the pairs that get a confident answer",
+    "coverage": "with the safety layer: share of pairs that get a confident answer (not Unknown)",
+    "major_recall": "share of true Major pairs shown as Major",
+    "major_safe_recall": "share of true Major pairs shown as Major or Unknown, never milder",
+    "accuracy": "with the safety layer, every pair, Unknown counted wrong"
+  },
+  "confusion_axes": {
+    "rows": [
+      "Major",
+      "Moderate",
+      "Minor"
+    ],
+    "columns": [
+      "Major",
+      "Moderate",
+      "Minor",
+      "Unknown"
+    ]
+  },
+  "runs": 1
+}

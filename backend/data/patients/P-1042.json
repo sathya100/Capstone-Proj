@@ -1,0 +1,90 @@
+{
+ "resourceType": "Bundle",
+ "type": "searchset",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "P-1042",
+    "birthDate": "1958-03-14"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "display": "Chronic liver disease"
+      }
+     ],
+     "text": "Chronic liver disease"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 72,
+     "unit": "mL/min/1.73m2"
+    },
+    "effectiveDateTime": "2026-08-01T09:00:00Z"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "1742-6"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 55,
+     "unit": "U/L"
+    },
+    "effectiveDateTime": "2026-08-01T09:00:00Z"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://rxguard.example/fhir/CodeSystem/observations",
+       "code": "alcohol-drinks-per-day"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 4,
+     "unit": "drinks/day"
+    },
+    "effectiveDateTime": "2026-08-01T09:00:00Z"
+   }
+  }
+ ]
+}
