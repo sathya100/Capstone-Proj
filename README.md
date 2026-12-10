@@ -7,7 +7,7 @@ predicts its severity; when no model is confident, RxGuard says "Unknown — con
 
 > Clinical decision support only. Not medical advice. Uses synthetic patients (Synthea) only.
 
-**Final report:** [docs/RxGuard_Final_Report.docx](docs/RxGuard_Final_Report.docx) · **Version:** tag `v1.0-final`
+**Final report:** [PDF](docs/RxGuard_Final_Report.pdf) · [Word](docs/RxGuard_Final_Report.docx) · **Version:** tag `v1.0-final`
 · M.S. AI Systems capstone, University of Florida (EGN 6933 / CAI 6826, Fall 2026) · Advisor: Ashish Agarwal
 
 ## Run the app (from a fresh clone)
