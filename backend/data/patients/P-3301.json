@@ -1,0 +1,110 @@
+{
+ "resourceType": "Bundle",
+ "type": "searchset",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "P-3301",
+    "birthDate": "1952-11-20"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "display": "Chronic kidney disease stage 3 (disorder)"
+      }
+     ],
+     "text": "Chronic kidney disease stage 3 (disorder)"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "display": "Essential hypertension (disorder)"
+      }
+     ],
+     "text": "Essential hypertension (disorder)"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 42,
+     "unit": "mL/min/1.73m2"
+    },
+    "effectiveDateTime": "2026-09-02T09:00:00Z"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "1742-6"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 31,
+     "unit": "U/L"
+    },
+    "effectiveDateTime": "2026-09-02T09:00:00Z"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://rxguard.example/fhir/CodeSystem/observations",
+       "code": "alcohol-drinks-per-day"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 1,
+     "unit": "drinks/day"
+    },
+    "effectiveDateTime": "2026-09-02T09:00:00Z"
+   }
+  }
+ ]
+}

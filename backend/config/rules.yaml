@@ -36,3 +36,5 @@ bands:                           # inclusive lower bounds, checked top-down
 
 ml:
   min_confidence: 0.6            # NFR-03: below this an unknown pair is "Unknown — consult a pharmacist", never Low
+  models: [gnn, xgboost]         # data/models/<name>/severity_model.joblib, from scripts/compare_models.py
+  primary: gnn                   # graph neural network: most accurate for known drugs (docs/results/model_comparison.json)

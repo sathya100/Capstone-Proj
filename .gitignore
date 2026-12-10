@@ -9,9 +9,9 @@ venv/
 # Secrets
 .env
 
-# Data (downloaded or generated — not committed)
-backend/data/*
-!backend/data/.gitkeep
+# Data: committed so the app runs from a fresh clone; runtime caches stay out
+backend/data/cache/
+backend/data/rxnorm_cache.json
 
 # Editors / OS
 .vscode/

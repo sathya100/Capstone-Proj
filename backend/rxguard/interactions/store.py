@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Iterable, Optional, Protocol
 
 from rxguard.models import SeverityResult
+from rxguard.normalise.synonyms import name_variants
 
 VALID_LEVELS = {"Major", "Moderate", "Minor"}
 
@@ -50,10 +51,18 @@ class InteractionStore:
         return len(best)
 
     def lookup(self, a: str, b: str) -> Optional[str]:
-        row = self.conn.execute(
-            "SELECT severity FROM interactions WHERE drug_a=? AND drug_b=?", _key(a, b)
-        ).fetchone()
-        return row[0] if row else None
+        """DDInter severity for a pair. Tries US and INN spellings of both names (aspirin is stored
+        as "acetylsalicylic acid") and keeps the most severe level if more than one matches."""
+        rank = {"Minor": 1, "Moderate": 2, "Major": 3}
+        found: Optional[str] = None
+        for va in name_variants(a):
+            for vb in name_variants(b):
+                row = self.conn.execute(
+                    "SELECT severity FROM interactions WHERE drug_a=? AND drug_b=?", _key(va, vb)
+                ).fetchone()
+                if row and rank.get(row[0], 0) > rank.get(found or "", 0):
+                    found = row[0]
+        return found
 
     def drug_names(self, prefix: str = "", limit: int = 20) -> list[str]:
         """Distinct drug names starting with prefix, for autocomplete."""
@@ -62,6 +71,12 @@ class InteractionStore:
             "SELECT name FROM (SELECT drug_a AS name FROM interactions UNION SELECT drug_b FROM interactions)"
             " WHERE name LIKE ? ORDER BY name LIMIT ?", (like, limit)).fetchall()
         return [r[0] for r in rows]
+
+    def all_names(self) -> set[str]:
+        """Every drug name in the store, as stored (DDInter spelling)."""
+        rows = self.conn.execute(
+            "SELECT drug_a FROM interactions UNION SELECT drug_b FROM interactions").fetchall()
+        return {r[0] for r in rows}
 
     def count(self) -> int:
         return self.conn.execute("SELECT COUNT(*) FROM interactions").fetchone()[0]

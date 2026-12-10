@@ -1,0 +1,230 @@
+{
+  "data": {
+    "pairs": 191392,
+    "drugs": 1705,
+    "templates": 86,
+    "categories": [
+      "level_up",
+      "level_down",
+      "bleeding",
+      "heart_rhythm",
+      "blood_pressure",
+      "drowsiness",
+      "nerve_excitation",
+      "blood_sugar",
+      "kidney_salts",
+      "side_effects"
+    ],
+    "split": "random pairs 70/10/20",
+    "test_pairs": 38278
+  },
+  "results": {
+    "majority": {
+      "accuracy": 0.3224828883431736,
+      "macro_f1": 0.048769309786258944,
+      "per_class_f1": {
+        "level_up": 0.0,
+        "level_down": 0.0,
+        "bleeding": 0.0,
+        "heart_rhythm": 0.0,
+        "blood_pressure": 0.0,
+        "drowsiness": 0.0,
+        "nerve_excitation": 0.0,
+        "blood_sugar": 0.0,
+        "kidney_salts": 0.0,
+        "side_effects": 0.4876930978625894
+      }
+    },
+    "xgboost": {
+      "accuracy": 0.865771461413867,
+      "macro_f1": 0.8556086700416274,
+      "per_class_f1": {
+        "level_up": 0.8815868909012505,
+        "level_down": 0.8551072819153342,
+        "bleeding": 0.8888888888888888,
+        "heart_rhythm": 0.7849155886866915,
+        "blood_pressure": 0.8035714285714286,
+        "drowsiness": 0.8933717579250721,
+        "nerve_excitation": 0.797427652733119,
+        "blood_sugar": 0.88,
+        "kidney_salts": 0.8914285714285715,
+        "side_effects": 0.8797886393659181
+      },
+      "top2_accuracy": 0.9672657923611474,
+      "train_s": 404.306553275
+    },
+    "gnn": {
+      "accuracy": 0.907257432467736,
+      "macro_f1": 0.8970799674648022,
+      "per_class_f1": {
+        "level_up": 0.8932482955795029,
+        "level_down": 0.8945228414254963,
+        "bleeding": 0.9070185962807439,
+        "heart_rhythm": 0.8298337707786526,
+        "blood_pressure": 0.9109947643979057,
+        "drowsiness": 0.9682733374008542,
+        "nerve_excitation": 0.8,
+        "blood_sugar": 0.8941176470588236,
+        "kidney_salts": 0.9366255144032922,
+        "side_effects": 0.9361649073227496
+      },
+      "top2_accuracy": 0.9863367992058101,
+      "train_s": 770.873367755
+    },
+    "delta_gnn_minus_xgboost": {
+      "accuracy": 0.041485971053869086,
+      "ci95": [
+        0.03832488635769894,
+        0.0447267359841162
+      ]
+    },
+    "gnn_confusion": {
+      "labels": [
+        "level_up",
+        "level_down",
+        "bleeding",
+        "heart_rhythm",
+        "blood_pressure",
+        "drowsiness",
+        "nerve_excitation",
+        "blood_sugar",
+        "kidney_salts",
+        "side_effects"
+      ],
+      "matrix": [
+        [
+          10154,
+          697,
+          75,
+          542,
+          98,
+          20,
+          41,
+          54,
+          25,
+          375
+        ],
+        [
+          204,
+          5610,
+          25,
+          50,
+          43,
+          23,
+          11,
+          15,
+          5,
+          61
+        ],
+        [
+          1,
+          0,
+          756,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          8,
+          15,
+          1,
+          1897,
+          3,
+          0,
+          3,
+          6,
+          0,
+          6
+        ],
+        [
+          1,
+          13,
+          0,
+          6,
+          2088,
+          1,
+          1,
+          1,
+          10,
+          12
+        ],
+        [
+          0,
+          3,
+          0,
+          1,
+          0,
+          1587,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          386,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          3,
+          0,
+          0,
+          0,
+          418,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          569,
+          0
+        ],
+        [
+          283,
+          154,
+          52,
+          134,
+          219,
+          54,
+          133,
+          17,
+          35,
+          11263
+        ]
+      ]
+    }
+  },
+  "names": {
+    "level_up": "Raises a medicine's level in the blood",
+    "level_down": "Makes a medicine work less well",
+    "bleeding": "Bleeding or clotting",
+    "heart_rhythm": "Heart rhythm",
+    "blood_pressure": "Blood pressure",
+    "drowsiness": "Drowsiness or slowed breathing",
+    "nerve_excitation": "Serotonin or nerve over-stimulation",
+    "blood_sugar": "Blood sugar",
+    "kidney_salts": "Kidneys and body salts",
+    "side_effects": "More side effects in general"
+  }
+}
