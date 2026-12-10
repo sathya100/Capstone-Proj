@@ -87,8 +87,8 @@ docs/                            Final report, requirements, validation audit
 
 ## Links
 
-- Demo video: _to be added_
-- Portfolio: _to be added_
+- Demo video: https://drive.google.com/file/d/1tahcvowxSzg30zlX6I-cZ-kJGtHCqbf8/view?usp=sharing
+- Portfolio: https://github.com/sathya100/Capstone-Proj
 
 ## License
 
