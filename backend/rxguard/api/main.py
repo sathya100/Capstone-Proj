@@ -20,6 +20,8 @@ class CheckRequest(BaseModel):
     patient_id: str = Field(..., min_length=1, examples=["P-1042"])
     explain: bool = Field(True, description="Include the FDA-label explanation. Set false to get the "
                                             "score fast and fetch the explanation from POST /explain (NFR-01).")
+    model: str | None = Field(None, description="Severity model for pairs missing from DDInter (see GET /models); "
+                                                "default: the primary model in config/rules.yaml")
 
 
 class ExplainRequest(BaseModel):
@@ -47,10 +49,36 @@ def health(p: Pipeline = Depends(get_pipeline)):
     }
 
 
+@app.get("/about")
+def about(p: Pipeline = Depends(get_pipeline)):
+    """Dataset and model facts for the UI's "About the AI" panel (same shape as the demo's about.json)."""
+    ex = p.explainer
+    patients = p.patients.list(limit=10_000)
+    m = (getattr(p.predictor, "metrics", None) or {}).copy()
+    model = None if not m else {"model": m.get("model"), "name": m.get("name"),
+                                "drugs": len(getattr(p.predictor, "_packed", {})), "test": m.get("test")}
+    return {
+        "interaction_pairs": p.store.count(),
+        "drugs": len(p.store.all_names()),
+        "patients": len(patients),
+        "synthea_patients": sum(1 for x in patients if x["patient_id"].startswith("S-")),
+        "labelled_drugs": 0 if ex is None else len(ex.retriever.drugs()),
+        "model": model,
+    }
+
+
+@app.get("/models")
+def models(p: Pipeline = Depends(get_pipeline)):
+    """Loaded severity models, the primary one, and the side-by-side test comparison."""
+    from rxguard.pipeline import _model_name
+    return {"available": [{"model": k, "name": _model_name(k, v)} for k, v in p.predictors.items()],
+            "primary": p.primary, "comparison": p.comparison}
+
+
 @app.post("/check")
 def check(req: CheckRequest, p: Pipeline = Depends(get_pipeline)):
     try:
-        return p.check(req.drug_a, req.drug_b, req.patient_id, explain=req.explain)
+        return p.check(req.drug_a, req.drug_b, req.patient_id, explain=req.explain, model=req.model)
     except CheckError as e:
         raise HTTPException(status_code=e.status, detail=e.detail)
 

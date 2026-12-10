@@ -8,9 +8,11 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional
+from typing import Iterable, Optional
 
 import httpx
+
+from rxguard.normalise.synonyms import OFFLINE_BRANDS, US_TO_DDINTER, canonical_name, name_variants
 
 RXNAV = "https://rxnav.nlm.nih.gov/REST"
 
@@ -41,8 +43,12 @@ class NormalisedDrug:
 
 
 class RxNormNormaliser:
-    def __init__(self, cache_path: Path | str | None = None, timeout: float = 4.0, offline: bool = False):
+    def __init__(self, cache_path: Path | str | None = None, timeout: float = 4.0, offline: bool = False,
+                 known_names: Optional[Iterable[str]] = None):
         self.cache_path = Path(cache_path) if cache_path else None
+        # Ingredient names the interaction store knows (all of DDInter once loaded). Lets the
+        # offline fallback resolve any of them, not just the brand table (NFR-07).
+        self.known_names: set[str] = {n.lower() for n in (known_names or [])}
         self.cache: dict[str, dict] = {}
         if self.cache_path and self.cache_path.exists():
             self.cache = json.loads(self.cache_path.read_text())
@@ -101,10 +107,16 @@ class RxNormNormaliser:
     # ---- fallback + cache ----------------------------------------------------------------
 
     def _offline(self, key: str) -> NormalisedDrug:
+        """No RxNav: brand table, then any ingredient the store knows (US or INN spelling)."""
         if key in OFFLINE_ALIASES:
             return NormalisedDrug(query=key, ingredients=OFFLINE_ALIASES[key], source="offline")
+        if key in OFFLINE_BRANDS:
+            return NormalisedDrug(query=key, ingredients=OFFLINE_BRANDS[key], source="offline")
+        if key in US_TO_DDINTER or any(v in self.known_names for v in name_variants(key)):
+            return NormalisedDrug(query=key, ingredients=[canonical_name(key)], source="offline")
         import difflib
-        close = difflib.get_close_matches(key, OFFLINE_ALIASES.keys(), n=3, cutoff=0.6)
+        vocab = set(OFFLINE_ALIASES) | set(OFFLINE_BRANDS) | set(US_TO_DDINTER) | self.known_names
+        close = difflib.get_close_matches(key, vocab, n=3, cutoff=0.75)
         return NormalisedDrug(query=key, suggestions=close, source="offline")
 
     def _save(self, key: str, result: NormalisedDrug) -> None:
