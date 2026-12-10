@@ -28,20 +28,36 @@ a patient and a model, then press **Check risk**, or load one of the examples.
 
 The same pipeline is available as an API: `cd backend && uvicorn rxguard.api.main:app` (docs at http://localhost:8000/docs).
 
+## Run the tests and see coverage
+
+```bash
+pip install -r requirements-dev.txt
+cd backend
+python -m pytest --cov=rxguard --cov-report=term     # 101 tests, ~78% coverage, under 1 minute
+```
+
+The code lives in `backend/rxguard/` (this project's `src/`). Tests include unit tests for data loading,
+splits, features, metrics, the rules engine, the GNN and the model wrappers, leakage tests, and
+end-to-end smoke tests that run the whole pipeline on the bundled sample patients. LLM calls are mocked,
+so no API key is needed. GitHub Actions runs the tests on every push.
+
 ## Reproduce the report's results
 
 ```bash
 pip install -r requirements-train.txt     # adds PyTorch, needed only for training
 cd backend
-python -m pytest                          # 97 tests
-python scripts/compare_models.py          # Table III: XGBoost vs GNN, both splits (~15 min on CPU)
+python scripts/compare_models.py          # Table III: XGBoost vs GNN on both splits
 ```
 
-`compare_models.py` writes `backend/data/models/comparison.json` and `docs/results/model_comparison.json`
-(seed 42). It retrains and overwrites the shipped models; run `git checkout backend/data/models` to restore them.
-The interaction-type results (Table VII) come from
-`python scripts/train_mechanism.py <tdc_drugbank_ddi.csv> <drugbank_id_to_name.csv>`, using the TDC
-"DDI DrugBank" files (not redistributed here; download from https://tdcommons.ai).
+- **Seed:** 42 for every split and model (`--seed`).
+- **Run time and hardware:** about 30 to 40 minutes on a laptop CPU (the GNN is trained three times, 8 to 12 min each; XGBoost about 1 min). Results in the report
+  were produced on UF HiPerGator and a MacBook Air CPU. No GPU needed.
+- **Output:** `backend/data/models/comparison.json` and `docs/results/model_comparison.json`; the console prints
+  the accuracy, macro F1 and Major safe recall for each model.
+- The script retrains and overwrites the shipped models; run `git checkout backend/data/models` to restore them.
+- The interaction-type results (report Table VII) come from
+  `python scripts/train_mechanism.py <tdc_drugbank_ddi.csv> <drugbank_id_to_name.csv>`, using the TDC
+  "DDI DrugBank" files (not redistributed here; download from https://tdcommons.ai).
 
 ## Results (held-out test set)
 
@@ -65,6 +81,12 @@ Median response time is 0.9 ms per check (2.9 ms with explanation). Full details
 | Label passages (258 drugs) | FDA labels via openFDA (`backend/data/labels/`) | Public domain |
 | Side effects | SIDER 4.1 (`backend/data/sider_effects.json`) | CC BY-NC-SA 4.0 |
 | Patients (63) | Synthea, synthetic FHIR bundles (`backend/data/patients/`) | Apache-2.0 |
+
+## Configuration and secrets
+
+Scoring rules, per-drug flags and explainer settings are YAML files in `backend/config/`. No secrets are
+needed to run the app or the tests. To use an LLM for explanations, copy `.env.example` to `.env`
+(already in `.gitignore`) and set your key there; never commit it.
 
 ## Optional: an LLM for explanations
 
@@ -90,6 +112,13 @@ docs/                            Final report, requirements, validation audit
 - Demo video: https://drive.google.com/file/d/1tahcvowxSzg30zlX6I-cZ-kJGtHCqbf8/view?usp=sharing
 - Portfolio: https://github.com/sathya100/Capstone-Proj
 
-## License
+## License and acknowledgments
 
-MIT — see [LICENSE](LICENSE).
+Code: MIT, see [LICENSE](LICENSE). Datasets keep their own licenses (see Data).
+
+- Advisor: Dr. Ashish Agarwal. Supervisor: Edwin, who defined the project requirements. Individual project (no partner).
+- Data: DDInter (Xiong et al., 2022), PubChem, openFDA drug labels, SIDER 4.1 (Kuhn et al., 2016),
+  TDC / DrugBank (Huang et al., 2021; Wishart et al., 2018), Synthea (Walonoski et al., 2018).
+- Libraries: RDKit, scikit-learn, XGBoost, PyTorch, Streamlit, FastAPI.
+- The GNN follows the relational GCN of Schlichtkrull et al. (2018).
+- AI tools: Claude (Anthropic) assisted with code, documentation and the final report.

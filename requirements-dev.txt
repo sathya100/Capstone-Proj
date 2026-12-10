@@ -1,0 +1,7 @@
+# Test and coverage tools (pip install -r requirements-dev.txt).
+# torch is optional: without it the GNN training test is skipped.
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+fastapi==0.166.0
+uvicorn==0.56.0
