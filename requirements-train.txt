@@ -1,0 +1,3 @@
+# Extra packages to retrain the models and reproduce the report's results.
+-r requirements.txt
+torch==2.15.0

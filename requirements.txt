@@ -1,11 +1,11 @@
 # RxGuard Streamlit app (streamlit run streamlit_app.py). Python 3.11+.
-# scikit-learn / xgboost / numpy are pinned to the versions the saved models were trained with.
-streamlit>=1.40
-pandas>=2.2
+# Exact versions; scikit-learn / xgboost / numpy match the saved models.
+streamlit==1.68.0
+pandas==3.1.2
 numpy==2.5.5
 scikit-learn==1.9.1
 xgboost==3.4.1
-joblib>=1.3
-pyyaml>=6.0
-httpx>=0.27
+joblib==1.6.0
+PyYAML==6.0.4
+httpx==0.29.0
 rdkit==2025.9.3
